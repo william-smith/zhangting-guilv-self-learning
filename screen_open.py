@@ -206,6 +206,14 @@ def main():
     mpath = os.path.join(C.WORKDIR, "candidates_%s.md" % datestr)
     open(mpath, "w", encoding="utf-8").write("\n".join(lines))
 
+    # ---- 生成手机友好 HTML 报告(卡片式布局, 解决窄屏 Markdown 表格无法阅读) ----
+    hpath = ""
+    try:
+        import render_mobile
+        hpath = render_mobile.render(datestr, C.WORKDIR)
+    except Exception as e:
+        print("[warn] 手机 HTML 报告生成失败: %s" % e)
+
     # ---- 控制台摘要(供agent推送) ----
     print("\n=== 今日涨停候选 Top %d ===" % len(top))
     for i, r in enumerate(top[:10]):
@@ -216,6 +224,8 @@ def main():
                  r["feat"]["zt20"], C.signal_text(r["feat"], r["spot"], r["comps"], nv or None), news_tag))
     print("\n报告: %s" % mpath)
     print("数据: %s" % jpath)
+    if hpath:
+        print("手机版: %s" % hpath)
 
     # ---- ❗ 发布提醒（重要：本地写盘 ≠ 已发布到 GitHub）----
     # 本地产物仅落在本地工作目录(WORKDIR=%s，即仓库本地副本)。开盘前定时任务必须把它们提交并推送至
