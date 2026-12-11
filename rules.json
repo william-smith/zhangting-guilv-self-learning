@@ -1,8 +1,8 @@
 {
-  "version": 77,
-  "updated_at": "2026-12-10 15:40:58",
+  "version": 78,
+  "updated_at": "2026-12-11 15:40:31",
   "candidate_count": 25,
-  "min_volume_ratio": 1.45,
+  "min_volume_ratio": 1.38,
   "factors": {
     "volume_ratio": {
       "weight": 0.0261
