@@ -6,14 +6,51 @@ review_close.py —— 收盘后复盘 + 规律自学习(约15:40运行)
 3. 按"命中组 vs 漏选/落选组"因子分布差异，自调整 rules.json 权重与量比阈值(带平滑与边界)
 4. 输出 review_YYYY-MM-DD.md 并追加 history.jsonl
 信息面增强(v17)：复盘加载全天新浪新闻，标注命中个股利好/负面信号，记录信息面覆盖与命中。
+产物保留(v18)：每次复盘成功后自动清理过期的日期产物(candidates_*/review_*)，
+仅保留最近 KEEP_DAYS 天；脚本、缓存、rules.json、history.jsonl、last_board.json 不受影响。
 """
-import os, json, statistics
-from datetime import datetime, date
+import os, json, statistics, re
+from datetime import datetime, date, timedelta
 from concurrent.futures import ThreadPoolExecutor
 
 import zt_common as C
 import news_sina as N
 import zt_market as M
+
+# ===== 产物保留策略(retention) =====
+# 每次收盘复盘成功后，删除日期早于 (今天 - KEEP_DAYS + 1) 的日期产物。
+# 例：KEEP_DAYS=3 且今天 2026-12-11 -> 保留 12-09/10/11，删除 12-08 及更早。
+# 仅匹配 candidates_YYYY-MM-DD.{json,md,html} 与 review_YYYY-MM-DD.md；
+# 非日期产物（脚本、缓存、rules/history/last_board）一律不动。
+KEEP_DAYS = 3
+
+
+def cleanup_old_artifacts(today, keep_days=KEEP_DAYS):
+    """清理过期的日期产物，仅保留最近 keep_days 天（含当日）。返回被删除的文件名列表。"""
+    cutoff = today - timedelta(days=keep_days - 1)
+    pat = re.compile(r'^(candidates|review)_(\d{4}-\d{2}-\d{2})\.(json|md|html)$')
+    deleted = []
+    for name in sorted(os.listdir(C.WORKDIR)):
+        m = pat.match(name)
+        if not m:
+            continue
+        try:
+            d = date.fromisoformat(m.group(2))
+        except ValueError:
+            continue
+        if d >= cutoff:
+            continue
+        path = os.path.join(C.WORKDIR, name)
+        try:
+            os.remove(path)
+            deleted.append(name)
+        except OSError as e:
+            print("[warn] 清理失败 %s: %s" % (name, e))
+    print("产物清理: 保留最近 %d 天(>=%s)，删除过期产物 %d 个"
+          % (keep_days, cutoff.isoformat(), len(deleted)))
+    if deleted:
+        print("  已删除: %s" % ", ".join(deleted))
+    return deleted
 
 
 def main():
@@ -218,6 +255,11 @@ def main():
         print("规则保持不变 v%s(冻结自学习)，报告: %s" % (new_rules.get("version"), rpath))
     else:
         print("规则已更新 -> v%s，报告: %s" % (new_rules.get("version"), rpath))
+
+    # ---- 产物保留(v18): 复盘成功后自动清理超过 KEEP_DAYS 天的历史产物 ----
+    # 放在末尾，确保今日产物已落盘才清理；删除动作纳入后续 git add -A 一并推送，
+    # 使 GitHub 与云电脑本地同步只保留最近 KEEP_DAYS 天。
+    cleanup_old_artifacts(today)
 
 
 # 市场维度因子(题材热度/板块效应): 作为加法项参与打分, 自学习时单独差分限幅,

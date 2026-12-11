@@ -1,3 +1,9 @@
 # Python 字节码缓存（不应入库；定时任务 git add -A 时会被误纳入）
 __pycache__/
 *.pyc
+
+# 运行时缓存/临时产物（每日刷新，非真源，不入库；由脚本本地生成）
+codes_cache.json
+klines_cache.json
+trade_calendar.json
+news_cache_*.json
