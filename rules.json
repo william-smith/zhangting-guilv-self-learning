@@ -1,29 +1,29 @@
 {
-  "version": 87,
-  "updated_at": "2026-12-24 15:40:30",
+  "version": 88,
+  "updated_at": "2026-12-25 15:40:46",
   "candidate_count": 25,
-  "min_volume_ratio": 1.08,
+  "min_volume_ratio": 1.06,
   "factors": {
     "volume_ratio": {
-      "weight": 0.0261
+      "weight": 0.0273
     },
     "zt_gene": {
-      "weight": 0.1916
+      "weight": 0.2007
     },
     "breakout": {
-      "weight": 0.2608
+      "weight": 0.2732
     },
     "ma_bull": {
-      "weight": 0.2088
+      "weight": 0.1712
     },
     "strength": {
-      "weight": 0.2599
+      "weight": 0.2723
     },
     "small_cap": {
-      "weight": 0.0261
+      "weight": 0.0273
     },
     "turnover": {
-      "weight": 0.0261
+      "weight": 0.0273
     },
     "news_sentiment": {
       "weight": 0.0003
