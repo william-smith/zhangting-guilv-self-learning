@@ -1,23 +1,23 @@
 {
-  "version": 89,
-  "updated_at": "2026-12-28 15:40:40",
+  "version": 90,
+  "updated_at": "2026-12-29 15:40:56",
   "candidate_count": 25,
-  "min_volume_ratio": 1.28,
+  "min_volume_ratio": 1.27,
   "factors": {
     "volume_ratio": {
-      "weight": 0.0273
+      "weight": 0.0261
     },
     "zt_gene": {
-      "weight": 0.201
+      "weight": 0.2013
     },
     "breakout": {
-      "weight": 0.2736
+      "weight": 0.274
     },
     "ma_bull": {
-      "weight": 0.1714
+      "weight": 0.1716
     },
     "strength": {
-      "weight": 0.2727
+      "weight": 0.2731
     },
     "small_cap": {
       "weight": 0.0261
