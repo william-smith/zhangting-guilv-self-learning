@@ -85,3 +85,4 @@
 {"date": "2026-12-25", "rule_version": 87, "cand_count": 25, "zt_count": 39, "hits": 1, "precision": 0.04, "recall": 0.0256, "hit_codes": ["002101"], "leak_count": 38, "news_count": 43, "news_hits": 0, "skipped_learn": false}
 {"date": "2026-12-28", "rule_version": 88, "cand_count": 25, "zt_count": 74, "hits": 2, "precision": 0.08, "recall": 0.027, "hit_codes": ["002235", "000837"], "leak_count": 72, "news_count": 71, "news_hits": 1, "skipped_learn": false}
 {"date": "2026-12-29", "rule_version": 89, "cand_count": 25, "zt_count": 106, "hits": 6, "precision": 0.24, "recall": 0.0566, "hit_codes": ["002212", "000837", "000888", "002439", "002520", "300369"], "leak_count": 100, "news_count": 62, "news_hits": 2, "skipped_learn": false}
+{"date": "2026-12-30", "rule_version": 90, "cand_count": 25, "zt_count": 63, "hits": 2, "precision": 0.08, "recall": 0.0317, "hit_codes": ["002439", "688201"], "leak_count": 61, "news_count": 67, "news_hits": 0, "skipped_learn": false}
